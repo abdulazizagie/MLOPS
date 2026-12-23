@@ -1,15 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Sentiment Insights",
+  "name": "Sentiment Insights",
   "version": "1.0",
-  "description": "Analyzes YouTube video comments for sentiment.",
+  "description": "Reads a video's comments and shows how many are positive, neutral and negative, labelled by a model on your computer.",
   "action": {
     "default_popup": "popup.html"
   },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": false
+  },
   "permissions": [
-    "tabs",
     "activeTab",
     "scripting",
+    "storage"
+  ],
+  "host_permissions": [
     "http://localhost/*",
     "https://www.googleapis.com/*"
   ]
