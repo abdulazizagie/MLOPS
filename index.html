@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentiment Insights: your YouTube comment section, summed up</title>
+  <meta name="description" content="A free, open-source Chrome extension that reads up to 500 comments on a YouTube video and marks each one positive, neutral or negative. It runs on your own computer.">
+  <meta name="theme-color" content="#F7F5EF">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdulazizagie.github.io/MLOPS/">
+  <meta property="og:title" content="Sentiment Insights: your comment section, summed up">
+  <meta property="og:description" content="A free, open-source Chrome extension that reads up to 500 comments on a YouTube video and marks each one positive, neutral or negative.">
+  <meta property="og:image" content="https://abdulazizagie.github.io/MLOPS/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sentiment Insights: the headline 'Your comment section, summed up.' beside the extension's popup.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://abdulazizagie.github.io/MLOPS/">
+  <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=4b">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sentiment Insights","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"An open-source Chrome extension that reads up to 500 comments on a YouTube video and marks each one positive, neutral or negative, using a model that runs on your own computer.","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://github.com/abdulazizagie/MLOPS"}</script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="32"><rect width="40" height="32" fill="#fff"/><rect x="19" y="14.5" width="21" height="1.8" fill="#000"/><rect x="19" y="20.3" width="21" height="1.8" fill="#000"/></mask>
+      <symbol id="mark" viewBox="0 0 40 32"><path transform="translate(1.5 5)" d="M0 14.5A7.5 7.5 0 1 0 7.5 7C8.6 4.2 10.7 1.9 13.8.2 6.6 2 0 7 0 14.5Z"/><g mask="url(#cut)"><path transform="translate(21 5)" d="M0 14.5A7.5 7.5 0 1 0 7.5 7C8.6 4.2 10.7 1.9 13.8.2 6.6 2 0 7 0 14.5Z"/></g></symbol>
+      <symbol id="g-pos" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="g-neu" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="g-neg" viewBox="0 0 16 16"><path d="M2.5 8h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span class="wordmark">Sentiment <i>Insights</i></span></a>
+      <nav class="nav-links" aria-label="Sections">
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#accuracy">Accuracy</a></li>
+          <li><a href="https://github.com/abdulazizagie/MLOPS">GitHub</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-sm" href="https://github.com/abdulazizagie/MLOPS"><span class="lbl-l">Get the extension</span><span class="lbl-s">GitHub</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-h">
+      <div class="wrap hero-grid">
+        <div class="hero-lead">
+        <h1 id="hero-h">Your comment section, <mark class="hl" style="--d:.4s">summed up.</mark></h1>
+
+        <div class="hero-copy">
+          <p class="lede">A free, open-source Chrome extension that reads up to 500 comments on a YouTube video, marks each one positive, neutral or negative, and shows you the split, how the mood moved month by month, and the words people used most.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/abdulazizagie/MLOPS">Get the extension on GitHub</a>
+            <a class="tlink" href="#how">See how it works</a>
+          </div>
+          <p class="honest">Not on the Chrome Web Store. It runs on your own computer: you start a small local server and add your own YouTube API key.</p>
+        </div>
+        </div>
+
+        <figure class="slips">
+          <ul>
+            <li class="slip">
+              <p class="q"><mark class="m m-pos" style="--d:.52s">This is the best budget setup guide I have seen, thank you so much</mark></p>
+              <p class="lab lab-pos"><svg class="g" aria-hidden="true"><use href="#g-pos"/></svg>Positive</p>
+            </li>
+            <li class="slip">
+              <p class="q"><mark class="m m-neu" style="--d:.64s">What microphone are you using at 4:12?</mark></p>
+              <p class="lab lab-neu"><svg class="g" aria-hidden="true"><use href="#g-neu"/></svg>Neutral</p>
+            </li>
+            <li class="slip">
+              <p class="q"><mark class="m m-neg" style="--d:.76s">Too long, you could have said this in five minutes</mark></p>
+              <p class="lab lab-neg"><svg class="g" aria-hidden="true"><use href="#g-neg"/></svg>Negative</p>
+            </li>
+          </ul>
+          <figcaption>Three of the 30 sample comments, with the label the model gave each one.</figcaption>
+        </figure>
+
+        <figure class="hero-panel">
+          <picture>
+            <source media="(min-width: 64em)" srcset="assets/img/panel-top.webp?v=4b" width="720" height="1516">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="720" height="1516" fetchpriority="high" alt="The extension's panel for the sample comments: a bar split 46.7% positive, 40.0% neutral and 13.3% negative, a mood of 6.65 out of 10, and each month's share of each label from June to November 2026, five comments a month.">
+          </picture>
+          <figcaption>The extension's own panel, run on 30 sample comments written for this page. The labels are what its local server returned for them.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec sec-panel" id="panel" aria-labelledby="panel-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="panel-h">Everything on one panel</h2>
+          <p>Click the extension on a video page and this is what opens, top to bottom.</p>
+        </div>
+
+        <div class="anatomy">
+          <div class="lane lane-a">
+            <div class="shot">
+              <img src="assets/img/panel-top.webp?v=4b" width="720" height="1516" loading="lazy" alt="Top of the panel: the split bar, the mood score of 6.65 out of 10, and the month-by-month rows.">
+              <span class="pin" style="--y:10%" aria-hidden="true">1</span>
+              <span class="pin" style="--y:37.1%" aria-hidden="true">2</span>
+              <span class="pin" style="--y:61.2%" aria-hidden="true">3</span>
+            </div>
+            <ol class="notes">
+              <li class="note" style="--y:10%"><h3><span class="n">1</span>Split</h3><p>How many comments are positive, neutral and negative. Each colour always carries its word.</p></li>
+              <li class="note" style="--y:37.1%"><h3><span class="n">2</span>Mood</h3><p>A score from 0, every comment negative, to 10, every one positive.</p></li>
+              <li class="note" style="--y:61.2%"><h3><span class="n">3</span>Month by month</h3><p>Each month's share of each label, and how many comments the month had.</p></li>
+            </ol>
+          </div>
+          <div class="lane lane-b">
+            <div class="shot">
+              <img src="assets/img/panel-bottom.webp?v=4b" width="720" height="1128" loading="lazy" alt="Bottom of the panel: a word cloud led by thank, video and much, and the first five comments, each labelled in words.">
+              <span class="pin" style="--y:0%" aria-hidden="true">4</span>
+              <span class="pin" style="--y:40.6%" aria-hidden="true">5</span>
+            </div>
+            <ol class="notes" start="4">
+              <li class="note" style="--y:0%"><h3><span class="n">4</span>Words</h3><p>The words used most, sized by how often they appear.</p></li>
+              <li class="note" style="--y:40.6%"><h3><span class="n">5</span>Comments</h3><p>The first 25 comments it read, each with its label in words. Five shown here.</p></li>
+            </ol>
+          </div>
+        </div>
+        <p class="source">Source: the extension itself, run on 30 sample comments written for this page. The labels and the word cloud are what its local server returned for them.</p>
+      </div>
+    </section>
+
+    <section class="sec sec-how" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 id="how-h">Open a video. Click once. Read the room.</h2>
+        <ol class="steps">
+          <li class="step">
+            <svg class="step-ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="5" width="48" height="27" rx="2"/><circle cx="9" cy="40" r="2"/><path d="M14 40h30"/><circle cx="9" cy="47" r="2"/><path d="M14 47h22"/><circle cx="9" cy="54" r="2" class="fade"/><path d="M14 54h26" class="fade"/></svg>
+            <h3><span class="step-n">1</span>Open a video</h3>
+            <p>Go to any video page on YouTube that has comments.</p>
+          </li>
+          <li class="step">
+            <svg class="step-ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="6" width="24" height="24" rx="3"/><use href="#mark" x="10.5" y="11.5" width="15" height="12" class="fill"/><path d="M30 27v21l5.5-5 4 9 4-1.8-4-8.7H47z" class="fill"/></svg>
+            <h3><span class="step-n">2</span>Click the extension</h3>
+            <p>It fetches up to 500 of the video's comments through the YouTube Data API, using your key.</p>
+          </li>
+          <li class="step">
+            <svg class="step-ic" viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="3" width="32" height="50" rx="2"/><rect x="17" y="13" width="22" height="9" rx="1"/><path d="M28 13v9M35 13v9"/><path d="M18 34h20M18 40h16M18 46h18"/></svg>
+            <h3><span class="step-n">3</span>Read the panel</h3>
+            <p>A small server on your computer labels every comment and draws the word cloud. The comments go nowhere else, and no comments are saved.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec sec-who" id="who" aria-labelledby="who-h">
+      <div class="wrap">
+        <h2 id="who-h">For people who read comments for a living</h2>
+        <dl class="who">
+          <div class="who-row">
+            <dt>Creators</dt>
+            <dd class="who-q">“Did the sponsor segment bother anyone?”</dd>
+            <dd class="who-a">If “sponsor” or “ad” sits large in the word cloud and the negative share is up, that's your first lead.</dd>
+          </div>
+          <div class="who-row">
+            <dt>Channel managers</dt>
+            <dd class="who-q">“Which upload this week needs a pinned reply?”</dd>
+            <dd class="who-a">Open each new video and compare the splits. The one with the biggest negative share goes first.</dd>
+          </div>
+          <div class="who-row">
+            <dt>Brand teams</dt>
+            <dd class="who-q">“How did viewers react to our product placement?”</dd>
+            <dd class="who-a">Month by month shows when the mood moved, and the first 25 comments show it in viewers' own words.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec sec-acc" id="accuracy" aria-labelledby="acc-h">
+      <div class="wrap acc-grid">
+        <h2 id="acc-h">How accurate is it? The honest answer.</h2>
+        <p class="acc-claim"><mark class="hl hl-static"><span class="num">78.4%</span> accurate</mark> on <span class="num">7,359</span> held-out Reddit comments. We haven't measured it on YouTube comments yet, and it reads English only. Treat it as a fast first read, not a verdict.</p>
+
+        <dl class="limits">
+          <div><dt>Trained on Reddit, not YouTube</dt><dd>All <span class="num">36,793</span> labelled comments come from a public Reddit dataset. No YouTube comments have been labelled to test it on.</dd></div>
+          <div><dt>Weakest on negative comments</dt><dd>It caught <span class="num">1,067</span> of the <span class="num">1,671</span> negative comments in the test set, <span class="num">64%</span>. It read <span class="num">305</span> as neutral and <span class="num">299</span> as positive.</dd></div>
+          <div><dt>Knows 1,000 English terms</dt><dd>Single words and short phrases. Everything else is ignored, including “terrible”, “awful” and “disappointed”.</dd></div>
+          <div><dt>Reads up to 500 comments</dt><dd>It fetches <span class="num">100</span> at a time and stops at <span class="num">500</span>.</dd></div>
+        </dl>
+
+        <figure class="miss">
+          <p class="q"><mark class="m m-pos m-static">Honestly the audio sounds terrible in the second half</mark></p>
+          <p class="lab lab-pos"><svg class="g" aria-hidden="true"><use href="#g-pos"/></svg><s>Positive</s></p>
+          <p class="fix"><svg class="g" aria-hidden="true"><use href="#g-neg"/></svg><span><strong>A reader says negative.</strong> “Terrible” isn't one of the 1,000 terms the model knows, so the word that carries the meaning never reached it.</span></p>
+          <figcaption>Comment 3 of the 30 samples. Across all 30, the model agreed with a human reader's label 20 times.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec sec-maker" id="maker" aria-labelledby="maker-h">
+      <div class="wrap maker-grid">
+        <h2 id="maker-h">Built in the open by Abdul Aziz</h2>
+        <div class="maker-copy">
+          <p>Sentiment Insights is one public repository: the extension, the local server, the training pipeline and its evaluation. Every figure in the panel and the accuracy section comes from running it.</p>
+          <p class="credit">It builds on MIT-licensed code by Bappy Ahmed.</p>
+          <p class="maker-links"><a class="tlink" href="https://github.com/abdulazizagie/MLOPS">Read the code</a><a class="tlink" href="https://github.com/abdulazizagie/MLOPS#install">Install guide</a></p>
+        </div>
+        <dl class="facts">
+          <div><dt>Repository</dt><dd><a href="https://github.com/abdulazizagie/MLOPS">abdulazizagie/MLOPS</a></dd></div>
+          <div><dt>Licence</dt><dd>MIT</dd></div>
+          <div><dt>Model</dt><dd>TF-IDF and LightGBM, which you can retrain from the original data</dd></div>
+          <div><dt>Runs on</dt><dd>Chrome, plus Python on your computer</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec sec-faq" id="faq" aria-labelledby="faq-h">
+      <div class="wrap faq-grid">
+        <h2 id="faq-h">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is it free?</summary>
+            <p>Yes. The code is open source under the MIT licence, and everything runs on your own computer, so there is nothing to pay for.</p>
+          </details>
+          <details>
+            <summary>Where do my comments go?</summary>
+            <p>The extension asks the YouTube Data API for the video's comments, using your own key. It then sends them to the server you run on your computer, at <code>localhost:5000</code>, which labels them and draws the word cloud in memory. They are not sent anywhere else, and no comments are saved. Your YouTube API key is stored only in your own browser, in the extension's settings, and is sent only to Google.</p>
+          </details>
+          <details>
+            <summary>What do I need to run it?</summary>
+            <p>Chrome, Python, and a YouTube Data API key from Google Cloud, which you paste into the extension's settings once. The install guide on GitHub walks you through building the model, starting the server and loading the extension.</p>
+          </details>
+          <details>
+            <summary>Does it work in other languages?</summary>
+            <p>No. The model learned from English comments and only knows 1,000 English terms (words and short phrases). Comments in other languages get a label, but it isn't one you should trust.</p>
+          </details>
+          <details>
+            <summary>Is it on the Chrome Web Store?</summary>
+            <p>No. You load it into Chrome yourself: turn on Developer mode on the Extensions page, choose “Load unpacked”, and pick the extension's folder.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-h">
+      <div class="wrap cta-in">
+        <h2 id="cta-h">Try it on your next upload.</h2>
+        <div class="cta-act">
+          <a class="btn" href="https://github.com/abdulazizagie/MLOPS">Get the extension on GitHub</a>
+          <p class="honest">Not on the Chrome Web Store. You start a small local server and add your own YouTube API key.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span class="wordmark">Sentiment <i>Insights</i></span></a>
+      <ul class="foot-links">
+        <li><a href="https://github.com/abdulazizagie/MLOPS">GitHub</a></li>
+        <li><a href="https://github.com/abdulazizagie/MLOPS#install">Install guide</a></li>
+        <li><a href="https://github.com/abdulazizagie/MLOPS/blob/HEAD/LICENSE">MIT licence</a></li>
+      </ul>
+      <p class="foot-note">Open source. Not affiliated with YouTube or Google.</p>
+    </div>
+  </footer>
+</body>
+</html>
