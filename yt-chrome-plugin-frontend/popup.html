@@ -1,80 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>YouTube Comment Insights</title>
+  <meta charset="utf-8">
+  <title>Sentiment Insights</title>
   <style>
-    /* Dark Theme */
-    body {
-      font-family: Arial, sans-serif;
-      padding: 10px;
-      background-color: #1e1e1e;
-      color: #f1f1f1;
-      margin: 0;
-      box-sizing: border-box;
-      width: 320px; /* Set a width that fits the Chrome extension popup */
-    }
-    h1 {
-      font-size: 20px;
-      color: #ffffff;
-    }
-    .section {
-      margin-bottom: 15px;
-    }
-    .section-title {
-      font-weight: bold;
-      color: #0099ff;
-      margin-top: 10px;
-      font-size: 16px;
-    }
-    .comment-list {
-      list-style: none;
-      padding: 0;
-    }
-    .comment-item {
-      margin: 8px 0;
-      padding: 8px;
-      background-color: #444;
-      border-radius: 4px;
-    }
-    .comment-sentiment {
-      font-weight: bold;
-      color: #ffffff;
-    }
-    /* Image Styling */
-    img {
-      width: 100%;
-      margin-top: 20px;
-    }
-    /* Metrics Styling */
-    .metrics-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-    .metric {
-      width: 48%;
-      background-color: #444;
-      margin-bottom: 10px;
-      padding: 10px;
-      border-radius: 4px;
-      text-align: center;
-      box-sizing: border-box;
-    }
-    .metric-title {
-      font-size: 12px;
-      color: #cccccc;
-    }
-    .metric-value {
-      font-size: 22px;
-      font-weight: bold;
-      color: #ffffff;
-      margin-top: 5px;
-    }
+    @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+    @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+    @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+    @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+    @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500}
+    :root{--paper:#F7F5EF;--ink:#1A1A17;--muted:#5C5B55;--hair:#E3E0D6;--hl:#F2D64B;--pos:#1F7A4D;--neu:#5F6670;--neg:#B42318;
+      --pos-t:rgba(31,122,77,.2);--neu-t:rgba(95,102,112,.19);--neg-t:rgba(180,35,24,.16);
+      --serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;width:360px;padding:18px 16px 20px;background:var(--paper);color:var(--ink);font:400 14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+    .top{display:flex;align-items:center;gap:9px}
+    .mark{width:26px;height:21px;fill:var(--ink);flex:none}
+    .name{font:400 22px/1 var(--serif);letter-spacing:-.005em}
+    .meta{display:flex;justify-content:space-between;gap:12px;margin:6px 0 0;padding-bottom:12px;border-bottom:1px solid var(--ink);font:400 12px/1.4 var(--mono);color:var(--muted)}
+    .status{margin:14px 0 0;color:var(--ink)}
+    .btn{display:inline-block;margin-top:10px;padding:8px 14px;border:0;border-radius:2px;background:var(--ink);color:var(--paper);font:600 13px/1 var(--sans);cursor:pointer}
+    .sec{padding:16px 0 14px;border-bottom:1px solid var(--hair)}
+    .sec:last-of-type{border-bottom:0}
+    h2{margin:0 0 10px;font:400 21px/1.1 var(--serif);letter-spacing:-.01em}
+    .cap{margin:-4px 0 10px;font-size:12px;color:var(--muted)}
+    .g{width:12px;height:12px;flex:none}
+    .s1{color:var(--pos)} .s0{color:var(--neu)} .s-1{color:var(--neg)}
+    .bg1{background:var(--pos)} .bg0{background:var(--neu)} .bg-1{background:var(--neg)}
+    /* split bar: every segment carries its word, inside if it fits, otherwise directly under it */
+    .bar{display:flex;gap:2px;height:28px}
+    .bar .seg{display:flex;align-items:center;min-width:0;overflow:hidden;color:#fff}
+    .seg .in{display:flex;align-items:center;gap:5px;padding:0 8px;font:600 12px/1 var(--sans);white-space:nowrap}
+    .under{position:relative;height:0}
+    .under.has{height:22px}
+    .under span{position:absolute;top:5px;display:flex;align-items:center;gap:5px;font:600 12px/1 var(--sans);white-space:nowrap}
+    .key{list-style:none;margin:8px 0 0;padding:0}
+    .key li{display:grid;grid-template-columns:14px 1fr auto 34px;align-items:center;column-gap:8px;padding:5px 0;border-top:1px solid var(--hair);font:600 13px/1.2 var(--sans)}
+    .key li:first-child{border-top:0}
+    .key .p{font:400 13px var(--mono);color:var(--ink);text-align:right}
+    .key .k{font:400 13px var(--mono);color:var(--muted);text-align:right}
+    /* mood: smaller, below the split */
+    .mood{display:flex;align-items:baseline;gap:8px;margin:0}
+    .mood .lbl{font:600 13px var(--sans)}
+    .mood b{font:400 32px/1 var(--serif);letter-spacing:-.01em;padding:0 .08em;margin:0 -.04em;background:linear-gradient(100deg,transparent .04em,var(--hl) .12em,var(--hl) calc(100% - .12em),transparent calc(100% - .02em)) 0 72%/100% 48% no-repeat}
+    .mood .of{font:400 13px var(--mono);color:var(--muted)}
+    .note{margin:4px 0 0;font-size:12px;color:var(--muted)}
+    .facts{margin:8px 0 0;font-size:13px}
+    .facts .num{font:500 12.5px var(--mono)}
+    /* month by month: one row per sentiment, word first; the comments row under the months */
+    .months-wrap{overflow-x:auto}
+    .months{display:grid;grid-template-columns:84px repeat(var(--m),minmax(34px,1fr));align-items:end}
+    .months .mh{padding:0 0 6px;text-align:center;font:600 12px/1 var(--sans)}
+    .months .rl{display:flex;align-items:center;gap:5px;align-self:center;font:600 12px/1.2 var(--sans);position:sticky;left:0;background:var(--paper)}
+    .months .cell{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:50px;padding:0 0 6px;border-bottom:1px solid var(--hair)}
+    .cell .v{font:400 11px/1 var(--mono);color:var(--ink);margin-bottom:3px}
+    .cell .v.z{color:var(--muted)}
+    .cell i{display:block;width:62%;max-width:22px}
+    .months .cnt{padding:7px 0 0;text-align:center;font:500 12px/1 var(--mono)}
+    .months .rl.c{color:var(--muted);font-weight:400;padding-top:7px;align-self:start}
+    img.chart{display:block;width:100%;height:auto}
+    /* comments: ledger rows with the tinted highlight */
+    ol{list-style:none;margin:0;padding:0}
+    .row{display:grid;grid-template-columns:78px 1fr;align-items:start;column-gap:10px;padding:9px 0 10px;border-top:1px solid var(--hair)}
+    .row:first-child{border-top:0;padding-top:0}
+    .row .l{display:flex;align-items:center;gap:5px;font:600 12px/1.2 var(--sans);padding-top:4px}
+    .row .t{margin:0;font:400 16.5px/1.32 var(--serif)}
+    .row mark{color:var(--ink);padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 22%,var(--t) 22%,var(--t) 90%,transparent 90%)}
+    .t1{--t:var(--pos-t)} .t0{--t:var(--neu-t)} .t-1{--t:var(--neg-t)}
+    .foot{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--ink);font-size:12px;color:var(--muted)}
+    .foot .link{margin-top:6px}
+    .link{display:inline-block;padding:0;border:0;background:none;color:var(--ink);font:600 12px/1.4 var(--sans);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+    .link:hover{text-decoration-thickness:2px}
+    .btn:hover{background:#000}
+    .btn:focus-visible,.link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    .status + .btn{margin-top:12px}
+    .status.err{padding:10px 12px;border:1px solid var(--ink);border-radius:2px;background:#fff}
+    .status .why{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+    ::selection{background:var(--hl);color:var(--ink)}
+    .months-wrap{scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
   </style>
 </head>
 <body>
-  <h1>YouTube Comment Insights</h1>
-  <div id="output" class="section"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="32"><rect width="40" height="32" fill="#fff"/><rect x="19" y="14.5" width="21" height="1.8" fill="#000"/><rect x="19" y="20.3" width="21" height="1.8" fill="#000"/></mask>
+      <symbol id="mark" viewBox="0 0 40 32"><path transform="translate(1.5 5)" d="M0 14.5A7.5 7.5 0 1 0 7.5 7C8.6 4.2 10.7 1.9 13.8.2 6.6 2 0 7 0 14.5Z"/><g mask="url(#cut)"><path transform="translate(21 5)" d="M0 14.5A7.5 7.5 0 1 0 7.5 7C8.6 4.2 10.7 1.9 13.8.2 6.6 2 0 7 0 14.5Z"/></g></symbol>
+      <symbol id="g1" viewBox="0 0 16 16"><path d="M8 2.5v11M2.5 8h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="g0" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+      <symbol id="g-1" viewBox="0 0 16 16"><path d="M2.5 8h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+  <header class="top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="name">Sentiment <i>Insights</i></span></header>
+  <main id="output"></main>
   <script src="popup.js"></script>
 </body>
 </html>

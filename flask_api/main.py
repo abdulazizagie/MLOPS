@@ -225,12 +225,20 @@ def generate_wordcloud():
         # Combine all comments into a single string
         text = ' '.join(preprocessed_comments)
 
-        # Generate the word cloud
+        # Generate the word cloud: one ink colour on paper, in the extension's font, so colour in the
+        # extension only ever means sentiment. The font is found next to this file, so the server
+        # works from any working directory.
+        from pathlib import Path
+        font_path = Path(__file__).resolve().parent / 'fonts' / 'HankenGrotesk-SemiBold.ttf'
         wordcloud = WordCloud(
             width=800,
             height=400,
-            background_color='black',
-            colormap='Blues',
+            background_color='#F7F5EF',
+            color_func=lambda *args, **kwargs: '#1A1A17',
+            font_path=str(font_path),
+            prefer_horizontal=1.0,
+            max_words=40,
+            margin=5,
             stopwords=set(stopwords.words('english')),
             collocations=False
         ).generate(text)

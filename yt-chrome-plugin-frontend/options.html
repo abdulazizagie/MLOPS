@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sentiment Insights: your YouTube key</title>
+  <style>
+    @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+    @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+    @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+    @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
+    :root{--paper:#F7F5EF;--ink:#1A1A17;--muted:#5C5B55;--hair:#E3E0D6;--hl:#F2D64B;
+      --serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+    *{box-sizing:border-box}
+    html{background:var(--paper)}
+    body{margin:0;max-width:500px;padding:20px 22px 24px;color:var(--ink);font:400 14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--hl);color:var(--ink)}
+    .top{display:flex;align-items:center;gap:9px}
+    .mark{width:26px;height:21px;fill:var(--ink);flex:none}
+    .name{font:400 22px/1 var(--serif);letter-spacing:-.005em}
+    h1{margin:22px 0 6px;font:400 28px/1.1 var(--serif);letter-spacing:-.01em}
+    h2{margin:0 0 6px;font:400 19px/1.15 var(--serif)}
+    p{margin:0}
+    .lede{max-width:60ch}
+    form{margin-top:18px;padding-top:16px;border-top:1px solid var(--ink)}
+    label{display:block;margin-bottom:6px;font:600 13px/1.2 var(--sans)}
+    input{display:block;width:100%;padding:10px 11px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);font:400 13px/1.2 var(--mono);caret-color:var(--ink)}
+    input::placeholder{color:var(--muted)}
+    .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .btn{padding:9px 15px;border:0;border-radius:2px;background:var(--ink);color:var(--paper);font:600 13px/1 var(--sans);cursor:pointer}
+    .btn:hover{background:#000}
+    .btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+    .btn.quiet:hover{background:#fff}
+    .btn:disabled{opacity:.45;cursor:default;background:transparent}
+    input:focus-visible,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+    .state{min-height:1.5em;margin-top:12px;font-weight:600}
+    .help{margin-top:22px;padding-top:14px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted)}
+    .help ol{margin:6px 0 0;padding-left:1.25em}
+    .help li{margin:3px 0;padding-left:2px}
+    .help p{margin-top:10px}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="32"><rect width="40" height="32" fill="#fff"/><rect x="19" y="14.5" width="21" height="1.8" fill="#000"/><rect x="19" y="20.3" width="21" height="1.8" fill="#000"/></mask>
+      <symbol id="mark" viewBox="0 0 40 32"><path transform="translate(1.5 5)" d="M0 14.5A7.5 7.5 0 1 0 7.5 7C8.6 4.2 10.7 1.9 13.8.2 6.6 2 0 7 0 14.5Z"/><g mask="url(#cut)"><path transform="translate(21 5)" d="M0 14.5A7.5 7.5 0 1 0 7.5 7C8.6 4.2 10.7 1.9 13.8.2 6.6 2 0 7 0 14.5Z"/></g></symbol>
+    </defs>
+  </svg>
+  <header class="top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="name">Sentiment <i>Insights</i></span></header>
+
+  <h1>Your YouTube key</h1>
+  <p class="lede">The extension reads comments through YouTube's Data API, which needs a key of your own. It is saved only in this Chrome profile, is not synced to your Google account, and is sent only to Google.</p>
+
+  <form id="key-form" autocomplete="off">
+    <label for="key">YouTube Data API key</label>
+    <input id="key" name="key" type="password" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Paste your key here">
+    <div class="row">
+      <button class="btn" type="submit">Save key</button>
+      <button class="btn quiet" id="remove" type="button">Remove key</button>
+    </div>
+    <p class="state" id="state" role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="help">
+    <h2>Getting a key</h2>
+    <ol>
+      <li>In Google Cloud console, open a project or create one.</li>
+      <li>Under APIs &amp; Services, Library, turn on YouTube Data API v3.</li>
+      <li>Under APIs &amp; Services, Credentials, choose Create credentials, then API key.</li>
+    </ol>
+    <p>Limit the key to YouTube Data API v3, and leave website restrictions off: the extension isn't a website, so they would block it. Reading comments is free within Google's daily allowance.</p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
